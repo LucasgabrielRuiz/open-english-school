@@ -17,12 +17,13 @@
         <div class="loader-text">OPEN</div>
     </div>
 
-    <!-- Contenedor Espacial Minimalista -->
+    <!-- Contenedor Espacial -->
     <div class="space-container">
-        <!-- Fondo de estrellas estáticas -->
         <div class="stars"></div>
+        <div class="stars stars-twinkle"></div>
+        <div class="nebula-glow"></div>
 
-        <!-- Menú superior sin Exámenes -->
+        <!-- Menú superior -->
         <nav class="minimal-nav">
             <a onclick="openModal('mirta')">Directora</a>
             <a onclick="openModal('sofia')">Profesores</a>
@@ -30,13 +31,16 @@
             <a onclick="openModal('rotary')">Rotary</a>
         </nav>
 
-        <!-- Contenido Central -->
-        <main class="hero-content">
-            <span class="eyebrow">A DOOR TO THE WORLD</span>
-            
-            <!-- Marca con Esfera a la par de OPEN -->
-            <div class="brand-header">
-                <div class="logo-container" onclick="openModal('core')" title="Ver información de la institución">
+        <!-- Sistema Solar 2.5D -->
+        <main class="solar-system" id="solarSystem" aria-label="Sistema solar interactivo de OPEN">
+            <!-- Órbitas limpias -->
+            <div class="orbit-ring orbit-inner" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-outer" aria-hidden="true"></div>
+
+            <!-- Núcleo Central -->
+            <div class="solar-core" onclick="openModal('core')" role="button" tabindex="0" title="Ver información de la institución">
+                <div class="core-corona" aria-hidden="true"></div>
+                <div class="logo-container">
                     <svg class="sphere-svg" viewBox="0 0 200 200">
                         <defs>
                             <clipPath id="circleClip"><circle cx="100" cy="100" r="95" /></clipPath>
@@ -58,22 +62,87 @@
                         </div>
                     </div>
                 </div>
-
                 <h1 class="main-title">OPEN</h1>
+                <span class="eyebrow">A DOOR TO THE WORLD</span>
             </div>
 
-            <p class="hero-desc">Bienvenido a nuestra institución. Nuestra misión es abrir puertas a nuevas oportunidades globales a través de la enseñanza de excelencia del idioma inglés.</p>
-            
-            <div class="action-buttons">
-                <button class="btn-primary" onclick="openModal('contacto')">LET'S START.</button>
-                <button class="btn-icon" onclick="openGallery('videos')" title="Ver Videos">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                </button>
-                <button class="btn-icon" onclick="openGallery('images')" title="Ver Fotos">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                </button>
-            </div>
+            <!-- Órbita Interior (3 esferas) -->
+            <button type="button" class="planet" data-orbit="inner" data-angle="20" onclick="openModal('mirta')" aria-label="Directora Prof. Mirta Valdez">
+                <span class="planet-sphere planet-avatar">
+                    <span class="planet-fallback">MV</span>
+                    <img src="assets/profesoras/mirta.jpg" alt="Prof. Mirta Valdez" onerror="this.style.display='none'">
+                </span>
+                <span class="planet-label">Directora</span>
+            </button>
+
+            <button type="button" class="planet" data-orbit="inner" data-angle="140" onclick="openModal('sofia')" aria-label="Profesora Sofía Quispe">
+                <span class="planet-sphere planet-avatar">
+                    <span class="planet-fallback">SQ</span>
+                    <img src="assets/profesoras/sofia.jpg" alt="Prof. Sofía Quispe" onerror="this.style.display='none'">
+                </span>
+                <span class="planet-label">Profesores</span>
+            </button>
+
+            <button type="button" class="planet" data-orbit="inner" data-angle="260" onclick="openModal('cursos')" aria-label="Nuestra oferta de cursos">
+                <span class="planet-sphere planet-accent-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                </span>
+                <span class="planet-label">Cursos</span>
+            </button>
+
+            <!-- Órbita Exterior (4 esferas) -->
+            <button type="button" class="planet" data-orbit="outer" data-angle="45" onclick="openModal('rotary')" aria-label="Compromiso Rotary Club">
+                <span class="planet-sphere planet-accent-gold">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8"></circle>
+                        <circle cx="12" cy="12" r="2.5"></circle>
+                        <line x1="12" y1="2" x2="12" y2="5"></line>
+                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                        <line x1="2" y1="12" x2="5" y2="12"></line>
+                        <line x1="19" y1="12" x2="22" y2="12"></line>
+                    </svg>
+                </span>
+                <span class="planet-label">Rotary</span>
+            </button>
+
+            <button type="button" class="planet" data-orbit="outer" data-angle="135" onclick="openGallery('images')" aria-label="Galería de fotos">
+                <span class="planet-sphere planet-accent-ice">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                </span>
+                <span class="planet-label">Fotos</span>
+            </button>
+
+            <button type="button" class="planet" data-orbit="outer" data-angle="225" onclick="openGallery('videos')" aria-label="Videoteca">
+                <span class="planet-sphere planet-accent-red">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                </span>
+                <span class="planet-label">Videos</span>
+            </button>
+
+            <button type="button" class="planet" data-orbit="outer" data-angle="315" onclick="openModal('contacto')" aria-label="Contacto e inscripciones">
+                <span class="planet-sphere planet-accent-white">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </span>
+                <span class="planet-label">Contacto</span>
+            </button>
         </main>
+
+        <!-- Pie minimalista -->
+        <footer class="hero-footer">
+            <p class="hero-desc">Enseñanza de excelencia del idioma inglés para abrir puertas a nuevas oportunidades globales.</p>
+            <button class="btn-primary" onclick="openModal('contacto')">LET'S START.</button>
+        </footer>
     </div>
 
     <!-- Modal Interactivo -->

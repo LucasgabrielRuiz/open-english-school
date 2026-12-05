@@ -34,81 +34,153 @@ body {
 }
 .loader-text { margin-top: 1rem; font-weight: 900; letter-spacing: 4px; }
 
-/* === CONTENEDOR PRINCIPAL === */
+/* === CONTENEDOR ESPACIAL === */
 .space-container {
     position: relative;
-    width: 100vw; height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(circle at center, #0B1638 0%, var(--bg-color) 70%);
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1rem 2rem;
+    background: radial-gradient(ellipse at center, #091330 0%, #030614 70%);
+    overflow: hidden;
 }
 
-/* Fondo de estrellas */
+.nebula-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 680px;
+    height: 420px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(29, 78, 216, 0.16) 0%, rgba(230, 57, 70, 0.05) 45%, rgba(3, 6, 20, 0) 72%);
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: 0;
+}
+
 .stars {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;
-    background-image: 
-        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0));
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 70px 110px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 140px 50px, #93C5FD, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 190px 150px, #ffffff, rgba(0,0,0,0));
     background-repeat: repeat;
-    background-size: 200px 200px;
-    opacity: 0.3;
+    background-size: 240px 240px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.stars-twinkle {
+    background-size: 320px 320px;
+    opacity: 0.2;
+    animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.15; }
+    100% { opacity: 0.4; }
 }
 
 /* === NAVEGACIÓN === */
 .minimal-nav {
-    position: absolute; top: 0; left: 0; width: 100%;
-    display: flex; gap: 2.5rem; justify-content: center; padding: 2.5rem 1rem; z-index: 10;
+    position: relative;
+    width: 100%;
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    z-index: 40;
 }
 .minimal-nav a {
-    color: var(--white); font-size: 0.8rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 2px;
-    cursor: pointer; opacity: 0.6; transition: 0.3s ease;
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s ease;
 }
-.minimal-nav a:hover { opacity: 1; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
-
-/* === CONTENIDO CENTRAL === */
-.hero-content {
-    text-align: center; z-index: 10;
-    max-width: 750px; padding: 0 1.5rem;
-}
-.eyebrow {
-    color: var(--text-muted); font-size: 0.85rem; font-weight: 600;
-    letter-spacing: 4px; text-transform: uppercase;
+.minimal-nav a:hover {
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(255,255,255,0.55);
 }
 
-/* ESFERA A LA PAR DE OPEN */
-.brand-header {
+/* === SISTEMA SOLAR 2.5D === */
+.solar-system {
+    position: relative;
+    width: min(96vw, 980px);
+    height: min(64vh, 560px);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.5rem;
-    margin: 1rem 0;
+    z-index: 10;
+}
+
+.orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 24px rgba(29, 78, 216, 0.06);
+    pointer-events: none;
+}
+
+/* === NÚCLEO CENTRAL === */
+.solar-core {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.core-corona {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    width: 160px;
+    height: 160px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.42) 0%, rgba(29, 78, 216, 0.08) 55%, rgba(3, 6, 20, 0) 75%);
+    animation: pulseCorona 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes pulseCorona {
+    0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.75; }
+    100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
 }
 
 .logo-container {
     position: relative;
-    width: 90px;
-    height: 90px;
-    flex-shrink: 0;
-    cursor: pointer;
-    transition: transform 0.3s ease;
+    width: 96px;
+    height: 96px;
+    transition: transform 0.35s ease;
 }
-.logo-container:hover {
-    transform: scale(1.08);
+.solar-core:hover .logo-container {
+    transform: scale(1.06);
 }
 .sphere-svg {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    box-shadow: 0 0 30px rgba(29, 78, 216, 0.5);
+    box-shadow: 0 0 36px rgba(29, 78, 216, 0.65);
 }
 
-/* Puerta 3D dentro de la esfera */
 .door-3d-wrapper {
     position: absolute;
-    width: 30px; height: 52px;
+    width: 30px; height: 54px;
     perspective: 400px;
     z-index: 3; top: 50%; left: 50%;
     transform: translate(-40%, -50%);
@@ -123,42 +195,193 @@ body {
     display: flex; align-items: center; justify-content: flex-end;
     padding-right: 4px; transition: 0.4s ease;
 }
-.logo-container:hover .door-panel { transform: rotateY(-60deg); }
+.solar-core:hover .door-panel { transform: rotateY(-62deg); }
 .keyhole-handle {
     width: 4px; height: 8px; background-color: #FFF;
     clip-path: polygon(30% 0%, 70% 0%, 70% 40%, 100% 70%, 100% 100%, 0% 100%, 0% 70%, 30% 40%);
 }
 
 .main-title {
-    font-size: 5.5rem; font-weight: 900; letter-spacing: 10px;
-    line-height: 1; margin: 0;
-    background: linear-gradient(180deg, #FFFFFF 0%, #A0B0D0 100%);
+    margin-top: 0.6rem;
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 9px;
+    line-height: 1;
+    padding-left: 9px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #94A3B8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-.hero-desc {
-    color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;
-    margin-bottom: 2.5rem; font-weight: 300;
+.eyebrow {
+    margin-top: 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
 }
 
-/* Botones */
-.action-buttons { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+/* === ESFERAS ORBITALES === */
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 56px;
+    height: 56px;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-family: inherit;
+    cursor: pointer;
+    will-change: transform, opacity;
+}
+
+.planet:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 6px;
+    border-radius: 50%;
+}
+
+.planet-sphere {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.2), rgba(15, 23, 42, 0.94) 64%, #030614 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        inset -6px -8px 14px rgba(0, 0, 0, 0.75),
+        0 0 20px rgba(29, 78, 216, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.planet-sphere::after {
+    content: "";
+    position: absolute;
+    top: 9%;
+    left: 16%;
+    width: 32%;
+    height: 20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 75%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.planet:hover .planet-sphere {
+    transform: scale(1.16);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow:
+        inset -6px -8px 14px rgba(0, 0, 0, 0.65),
+        0 0 26px rgba(255, 255, 255, 0.35);
+}
+
+.planet-sphere svg {
+    width: 21px;
+    height: 21px;
+    z-index: 1;
+    opacity: 0.92;
+}
+
+/* Acentos sutiles por categoría (paleta cohesiva) */
+.planet-avatar img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.planet-fallback {
+    position: absolute;
+    z-index: 0;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.planet-accent-blue {
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: inset -6px -8px 14px rgba(0,0,0,0.75), 0 0 20px rgba(29, 78, 216, 0.42);
+}
+.planet-accent-gold {
+    border-color: rgba(251, 191, 36, 0.4);
+    box-shadow: inset -6px -8px 14px rgba(0,0,0,0.75), 0 0 18px rgba(245, 158, 11, 0.25);
+    color: #FDE68A;
+}
+.planet-accent-ice {
+    border-color: rgba(147, 197, 253, 0.4);
+    box-shadow: inset -6px -8px 14px rgba(0,0,0,0.75), 0 0 18px rgba(147, 197, 253, 0.28);
+    color: #BFDBFE;
+}
+.planet-accent-red {
+    border-color: rgba(230, 57, 70, 0.5);
+    box-shadow: inset -6px -8px 14px rgba(0,0,0,0.75), 0 0 20px rgba(230, 57, 70, 0.35);
+    color: #FDA4AF;
+}
+.planet-accent-white {
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: inset -6px -8px 14px rgba(0,0,0,0.75), 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+/* Etiqueta flotante centrada debajo de la esfera */
+.planet-label {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(3, 6, 20, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* === PIE DE PORTADA === */
+.hero-footer {
+    position: relative;
+    z-index: 30;
+    text-align: center;
+    max-width: 600px;
+    padding: 0 1rem;
+}
+
+.hero-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.1rem;
+    font-weight: 300;
+}
+
 .btn-primary {
-    background: var(--white); color: var(--bg-color);
-    border: none; padding: 0.9rem 2.2rem; border-radius: 50px;
-    font-weight: 800; font-size: 0.85rem; letter-spacing: 1px;
-    cursor: pointer; transition: 0.3s;
+    background: var(--white);
+    color: var(--bg-color);
+    border: none;
+    padding: 0.85rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: 0.3s;
 }
-.btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,255,255,0.3); }
-.btn-icon {
-    background: transparent; border: 1px solid rgba(255,255,255,0.2);
-    width: 46px; height: 46px; border-radius: 50%;
-    display: flex; justify-content: center; align-items: center;
-    color: var(--white); cursor: pointer; transition: 0.3s;
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 22px rgba(255,255,255,0.35);
 }
-.btn-icon svg { width: 18px; height: 18px; }
-.btn-icon:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
 
 /* === MODAL === */
 .modal {
@@ -181,6 +404,23 @@ body {
 .modal-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--text-muted); margin: 0 auto; }
 .modal-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem; }
 
+.btn-action {
+    display: inline-block;
+    background: var(--primary-blue);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    transition: 0.25s ease;
+}
+.btn-action:hover {
+    background: #2563EB;
+    transform: translateY(-2px);
+}
+
 /* Modal Galería */
 .modal-card.large { max-width: 900px; max-height: 85vh; display: flex; flex-direction: column; }
 .gallery-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 1rem; }
@@ -191,18 +431,24 @@ body {
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; overflow-y: auto; max-height: 50vh; }
 .video-card video { width: 100%; border-radius: 8px; }
 
-/* === RESPONSIVE PARA MÓVIL === */
+/* === RESPONSIVE === */
 @media (max-width: 768px) {
-    .minimal-nav { position: relative; gap: 1rem; padding: 1.5rem 1rem; flex-wrap: wrap; }
-    .minimal-nav a { font-size: 0.75rem; }
-    
-    .space-container { justify-content: flex-start; height: auto; min-height: 100vh; }
-    .hero-content { margin-top: 2rem; margin-bottom: 3rem; }
-    
-    .brand-header { gap: 1rem; }
-    .logo-container { width: 65px; height: 65px; }
+    .minimal-nav { gap: 1rem; padding: 0.4rem; flex-wrap: wrap; }
+    .minimal-nav a { font-size: 0.7rem; }
+
+    .solar-system {
+        width: 100%;
+        height: 410px;
+    }
+
+    .logo-container { width: 68px; height: 68px; }
     .door-3d-wrapper { width: 22px; height: 38px; }
-    .main-title { font-size: 3.2rem; letter-spacing: 6px; }
-    
-    .hero-desc { font-size: 0.88rem; }
+    .main-title { font-size: 1.5rem; letter-spacing: 6px; padding-left: 6px; }
+    .eyebrow { font-size: 0.54rem; letter-spacing: 2.2px; }
+
+    .planet { width: 44px; height: 44px; }
+    .planet-sphere svg { width: 17px; height: 17px; }
+    .planet-label { font-size: 0.58rem; padding: 0.14rem 0.4rem; top: calc(100% + 5px); }
+
+    .hero-desc { font-size: 0.84rem; }
 }

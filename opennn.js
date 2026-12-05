@@ -12,12 +12,10 @@ setTimeout(hidePreloader, 2000);
 
 // ===================================================
 // CONFIGURACIÓN DE TELÉFONOS DE WHATSAPP
-// (Cambiá los ceros por los números reales sin el +)
 // ===================================================
 const NUMERO_DIRECTORA = "5493815390467"; // Número de Prof. Mirta Valdez
 const NUMERO_PROFESORA = "5493865644570"; // Número de Prof. Sofía Quispe
 
-// Mensajes iniciales automáticos
 const MSG_DIRECTORA = encodeURIComponent("Hola Prof. Mirta, quisiera realizar una consulta sobre OPEN School of English.");
 const MSG_PROFESORA = encodeURIComponent("Hola Prof. Sofía, quisiera consultar sobre los cursos y horarios disponibles.");
 
@@ -176,17 +174,106 @@ const videos = [
     "assets/VIDEOS/VID-20260917-WA0007.mp4"
 ];
 
+// ===================================================
+// MOTOR ORBITAL 2.5D DEL SISTEMA SOLAR
+// ===================================================
+let isOrbitPaused = false;
+let speedFactor = 1;
+
+function initSolarSystem() {
+    const container = document.getElementById('solarSystem');
+    if (!container) return;
+
+    const planets = Array.from(container.querySelectorAll('.planet')).map(el => ({
+        el,
+        orbit: el.dataset.orbit || 'inner',
+        angle: parseFloat(el.dataset.angle || '0')
+    }));
+
+    const innerRing = container.querySelector('.orbit-inner');
+    const outerRing = container.querySelector('.orbit-outer');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    planets.forEach(({ el }) => {
+        el.addEventListener('mouseenter', () => { isOrbitPaused = true; });
+        el.addEventListener('mouseleave', () => { isOrbitPaused = false; });
+        el.addEventListener('focus', () => { isOrbitPaused = true; });
+        el.addEventListener('blur', () => { isOrbitPaused = false; });
+    });
+
+    let lastTime = performance.now();
+
+    function getRadii() {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        return {
+            inner: { rx: Math.min(w * 0.27, 250), ry: Math.min(h * 0.27, 130), speed: 7 },
+            outer: { rx: Math.min(w * 0.43, 420), ry: Math.min(h * 0.42, 210), speed: 4.2 }
+        };
+    }
+
+    function updateRings(radii) {
+        if (innerRing) {
+            innerRing.style.width = `${radii.inner.rx * 2}px`;
+            innerRing.style.height = `${radii.inner.ry * 2}px`;
+        }
+        if (outerRing) {
+            outerRing.style.width = `${radii.outer.rx * 2}px`;
+            outerRing.style.height = `${radii.outer.ry * 2}px`;
+        }
+    }
+
+    function render(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        const radii = getRadii();
+        updateRings(radii);
+
+        const modalOpen = document.getElementById('infoModal')?.classList.contains('active');
+        const targetSpeed = (isOrbitPaused || modalOpen || prefersReducedMotion) ? 0 : 1;
+        speedFactor += (targetSpeed - speedFactor) * Math.min(1, dt * 6);
+
+        planets.forEach(p => {
+            const cfg = radii[p.orbit];
+            p.angle = (p.angle + cfg.speed * speedFactor * dt) % 360;
+
+            const rad = (p.angle * Math.PI) / 180;
+            const x = Math.cos(rad) * cfg.rx;
+            const y = Math.sin(rad) * cfg.ry;
+
+            const sinVal = Math.sin(rad);
+            const depth = (sinVal + 1) / 2;
+            const scale = 0.78 + depth * 0.32;
+            const opacity = 0.62 + depth * 0.38;
+
+            p.el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
+            p.el.style.opacity = opacity.toFixed(2);
+            p.el.style.zIndex = sinVal >= 0 ? '30' : '10';
+        });
+
+        requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+}
+
+document.addEventListener('DOMContentLoaded', initSolarSystem);
+
+// ===================================================
+// MODALES Y GALERÍA
+// ===================================================
 function openModal(key) {
     const data = infoData[key];
     if (!data) return;
-    
+
     const modalBody = document.getElementById('modalBody');
     const modalCard = document.querySelector('.modal-card');
-    
+
     modalCard.classList.remove('large');
-    
-    let imgHTML = data.avatar ? `<img src="${data.avatar}" class="modal-avatar" alt="${data.title}" onerror="this.style.display='none'">` : '';
-    
+
+    const imgHTML = data.avatar ? `<img src="${data.avatar}" class="modal-avatar" alt="${data.title}" onerror="this.style.display='none'">` : '';
+
     let buttonsHTML = '';
     if (data.buttons && Array.isArray(data.buttons)) {
         buttonsHTML = `<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">` +
@@ -247,7 +334,7 @@ function openGallery(type) {
 function switchAlbum(albumNum) {
     const container = document.getElementById('galleryContainer');
     const tabs = document.querySelectorAll('.tab-btn');
-    
+
     tabs.forEach((tab, index) => {
         tab.classList.toggle('active', index === albumNum - 1);
     });
@@ -263,3 +350,10 @@ function closeModal() {
     modalCard.classList.remove('large');
     document.getElementById('infoModal').classList.remove('active');
 }
+
+document.getElementById('infoModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'infoModal') closeModal();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+});
